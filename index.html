@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MathLab</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>MathLab</h1>
+        <p>Программное исследование функций</p>
+    </header>
+
+    <div class="layout">
+
+        <aside class="sidebar">
+            <nav>
+                <a class="active" href="#research">
+                    Исследование
+                </a>
+                <a href="#parameters">Параметры</a>
+                <a href="#theory">Теория</a>
+                <a href="#examples">Примеры</a>
+                <a href="#about">О проекте</a>
+            </nav>
+        </aside>
+
+        <main id="research">
+            <div class="workspace">
+
+                <section class="control">
+                    <h2>Ввод функции</h2>
+
+                    <label for="function">f(x) =</label>
+                    <input type="text" id="function" placeholder="x^3 - 3*x">
+
+                    <button id="analyze">
+                        Исследовать
+                    </button>
+                </section>
+
+                <section id="parameters">
+                    <h2>Исследование параметров функции</h2>
+
+                    <p>f(x) = ax³ + bx² + cx + d</p>
+
+                    <label for="a">Коэффициент a:</label>
+                    <span id="valueA">1</span>
+                    <input type="range" id="a" min="-5" max="5" step="0.5" value="1">
+
+                    <label for="b">Коэффициент b:</label>
+                    <span id="valueB">0</span>
+                    <input type="range" id="b" min="-5" max="5" step="0.5" value="0">
+
+                    <label for="c">Коэффициент c:</label>
+                    <span id="valueC">-3</span>
+                    <input type="range" id="c" min="-5" max="5" step="0.5" value="-3">
+
+                    <label for="d">Коэффициент d:</label>
+                    <span id="valueD">0</span>
+                    <input type="range" id="d" min="-5" max="5" step="0.5" value="0">
+
+                    <button id="resetParams">
+                        Сбросить параметры
+                    </button>
+
+                    <div id="paramResults"></div>
+                </section>
+
+                <section class="graph-panel">
+                    <h2>График функции</h2>
+                    <div id="graph"></div>
+                </section>
+
+                <section class="results-panel">
+                    <h2>Результаты исследования</h2>
+                    <div id="results"></div>
+                </section>
+
+            </div>
+
+            <a href="#theory">Теория</a>
+            <section id="theory" class="info-panel">
+
+                <h2>Теоретические основы</h2>
+
+                <h3>1. Производная функции</h3>
+
+                <p>
+                    Производная характеризует скорость
+                    изменения функции относительно аргумента.
+                </p>
+
+                <h3>2. Стационарные точки</h3>
+
+                <p>
+                    Стационарные точки — точки, в которых
+                    первая производная равна нулю.
+                </p>
+
+                <p>f′(x) = 0</p>
+
+                <h3>3. Экстремумы функции</h3>
+
+                <p>
+                    При смене знака производной с плюса
+                    на минус возникает локальный максимум,
+                    а с минуса на плюс — локальный минимум,
+                    если функция непрерывна в этой точке.
+                </p>
+
+                <h3>4. Промежутки монотонности</h3>
+
+                <p>f′(x) &gt; 0 — функция возрастает.</p>
+                <p>f′(x) &lt; 0 — функция убывает.</p>
+
+                <h3>5. Нули функции</h3>
+
+                <p>
+                    Нули функции — значения аргумента,
+                    при которых f(x) = 0.
+                </p>
+
+                <h3>6. Исследование параметров</h3>
+
+                <p>f(x) = ax³ + bx² + cx + d</p>
+
+                <p>f′(x) = 3ax² + 2bx + c</p>
+
+                <p>D = 4b² − 12ac</p>
+
+                <p>Для кубической функции (a ≠ 0):</p>
+
+                <p>D &gt; 0 — два экстремума.</p>
+                <p>D = 0 — стационарная точка без экстремума.</p>
+                <p>D &lt; 0 — экстремумы отсутствуют.</p>
+
+                <h3>7. Численный метод исследования</h3>
+
+                <p>
+                    Для приближенного поиска корней
+                    используется метод половинного деления.
+                    Исследование проводится на промежутке
+                    от −5 до 5. Численный метод может
+                    пропускать отдельные корни и особые точки.
+                </p>
+
+            </section>
+            <section id="examples" class="info-panel">
+
+                <h2>Примеры функций</h2>
+
+                <p>Выберите функцию для исследования.</p>
+
+                <div class="examples-grid">
+
+                    <button class="example" data-f="x^2-4">
+                        Квадратичная функция
+                        <span>f(x) = x² − 4</span>
+                    </button>
+
+                    <button class="example" data-f="x^3-3x">
+                        Кубическая функция
+                        <span>f(x) = x³ − 3x</span>
+                    </button>
+
+                    <button class="example" data-f="x^4-2x^2">
+                        Многочлен четвертой степени
+                        <span>f(x) = x⁴ − 2x²</span>
+                    </button>
+
+                    <button class="example" data-f="sin(x)">
+                        Тригонометрическая функция
+                        <span>f(x) = sin(x)</span>
+                    </button>
+
+                    <button class="example" data-f="2^x">
+                        Показательная функция
+                        <span>f(x) = 2ˣ</span>
+                    </button>
+
+                    <button class="example" data-f="2*x+1">
+                        Линейная функция
+                        <span>f(x) = 2x + 1</span>
+                    </button>
+
+                </div>
+
+            </section>
+            <section id="about" class="info-panel">
+
+    <h2>О проекте</h2>
+
+    <p>
+        MathLab — индивидуальный проект
+        по математическому анализу.
+    </p>
+
+    <h3>Цель проекта</h3>
+
+    <p>
+        Разработка программного инструмента
+        для автоматизированного исследования
+        математических функций.
+    </p>
+
+    <h3>Возможности программы</h3>
+
+    <p>Построение графиков функций.</p>
+    <p>Вычисление производных.</p>
+    <p>Поиск нулей и экстремумов.</p>
+    <p>Определение промежутков монотонности.</p>
+    <p>Исследование влияния коэффициентов.</p>
+
+    <h3>Используемые технологии</h3>
+
+    <p>HTML, CSS, JavaScript.</p>
+    <p>Библиотеки Math.js и Plotly.js.</p>
+
+    <h3>Особенности исследования</h3>
+
+    <p>
+        Численные вычисления выполняются
+        на промежутке [-5; 5].
+        Результаты являются приближенными.
+    </p>
+
+    <h3>Уральский федеральный университет</h3>
+
+    <p>2026 год</p>
+
+</section>
+        </main>
+
+    </div>
+
+    <footer>
+        <p>MathLab | Индивидуальный проект УрФУ</p>
+    </footer>
+
+    <script src="math.js"></script>
+<script src="plotly.js"></script>
+<script src="script.js"></script>
+
+</body>
+
+</html>
